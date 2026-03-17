@@ -1,0 +1,28 @@
+@model karlAssignment4.Models.Product 
+
+<partial name="_ProductHeader" />
+
+<form asp-action="Create" asp-controller="Product" method="post">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" type="number" step="0.01" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Quantity"></label> [cite: 3]
+        <input asp-for="Quantity" class="form-control" type="number" /> [cite: 3]
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+@if (Model != null)
+{
+    <p>Total Value: @(Model.Price * Model.Quantity)</p>
+}
